@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="It" class="group/html min-h-dvh no-js
+         dark 
+         has-grayscale-Gray " data-prismjs-copy="Copy" data-prismjs-copy-error="Error"
+    data-prismjs-copy-success="Copied">
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
+    <link rel="icon" href="edit_logo.jpg" type="image/x-icon">
+    </script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="HandheldFriendly" content="True" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Atomic Library</title>
+    <link rel="preload" as="style" href="style.css">
+    <!-- Precarica il font Google (opzionale, se molto usato) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap">
+    <!-- Precarica il video di sfondo -->
+    <link rel="preload" as="video" href="sfondo animato.mp4" type="video/mp4">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Atomic Library</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+        <meta name="HandheldFriendly" content="True" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+
+    </head>
+
+<body>
+    
+    <video autoplay muted loop playsinline id="bg-video-desktop">
+        <source src="sfondo animato.mp4" type="video/mp4">
+    </video>
+    <video id="bg-video-mobile" autoplay muted loop>
+    <source src="video_atomo.mp4" type="video/mp4">
+</video>
+
+    <a class="login-link" href="signin.html">Login</a>
+
+    <div class="hero">
+        <div class="hero-title">Atomic Library</div><br>
+        <div class="hero-slogan">Nozioni di chimica avanzata per tutti</div><br>
+        <button class="explore-btn" onclick="window.location.href='menu.html'">Esplora il sito</button>
+        <button class="explore-btn-mobile" onclick="window.location.href='menu.html'">Esplora il sito</button>
+    </div>
+
+    <!-- Selettore lingua -->
+    <div class="lang-selector">
+        <div class="lang-btn" onclick="toggleDropdown()">
+            <img src="it.png" alt="Italiano" title="Cambia lingua">
+        </div>
+        <div class="lang-dropdown" id="langDropdown">
+            <div class="lang-option" onclick="changeLang('it')">
+                <img src="it.png" alt="Italiano"> Italiano
+            </div>
+            <div class="lang-option" onclick="changeLang('en')">
+                <img src="gb.png" alt="English"> English
+            </div>
+            <div class="lang-option" onclick="changeLang('es')">
+                <img src="es.png" alt="Español"> Español
+            </div>
+            <div class="lang-option" onclick="changeLang('fr')">
+                <img src="fr.png" alt="Français"> Français
+            </div>
+            <div class="lang-option" onclick="changeLang('de')">
+                <img src="de.png" alt="Deutsch"> Deutsch
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            document.getElementById('langDropdown').classList.toggle('show');
+        }
+        // Chiudi il dropdown cliccando fuori
+        document.addEventListener('click', function (e) {
+            var langBtn = document.querySelector('.lang-btn');
+            var dropdown = document.getElementById('langDropdown');
+            if (!langBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+        // Funzione cambio lingua (da personalizzare)
+        function changeLang(lang) {
+            alert("Cambio lingua: " + lang.toUpperCase() + " (qui puoi inserire la logica per cambiare lingua)");
+            document.getElementById('langDropdown').classList.remove('show');
+        }
+    </script>
+    
+    <button type="button" data-cc="show-preferencesModal" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        🍪 Gestisci Cookie
+    </button>
+
+    <!-- VANILLA COOKIECONSENT SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
+    
+    <!-- CONFIGURAZIONE COMPLETA -->
+    <script>
+        CookieConsent.run({
+            // CONFIGURAZIONE COOKIE DI STATO
+            cookie: {
+                name: 'cc_cookie',                    // Nome del cookie di consenso
+                domain: location.hostname,           // Dominio (automatico)
+                path: '/',                          // Valido per tutto il sito
+                expiresAfterDays: 365,             // Durata 1 anno
+                sameSite: "Lax",                   // Sicurezza cross-page
+                secure: location.protocol === 'https:'  // HTTPS se disponibile
+            },
+
+            // GESTIONE AUTOMATICA SCRIPT E COOKIES
+            manageScriptTags: true,                // Blocca script automaticamente
+            autoClearCookies: true,               // Cancella cookie automaticamente
+            hideFromBots: true,                   // Nasconde ai bot di ricerca
+            
+            // VERSIONE CONSENSO (incrementa per richiedere nuovo consenso)
+            revision: 1,
+
+            // CONFIGURAZIONE UI
+            guiOptions: {
+                consentModal: {
+                    layout: 'cloud',              // Layout: 'box', 'cloud', 'bar'
+                    position: 'bottom center',    // Posizione del banner
+                    equalWeightButtons: true,     // Bottoni della stessa dimensione
+                    flipButtons: false           // Ordine bottoni
+                },
+                preferencesModal: {
+                    layout: 'box',               // Layout modal preferenze
+                    position: 'left',           // Posizione modal
+                    equalWeightButtons: true,
+                    flipButtons: false
+                }
+            },
+
+            // CATEGORIE COOKIE COMPLETE
+            categories: {
+                necessary: {
+                    enabled: true,               // Sempre abilitati
+                    readOnly: true,             // Non modificabili dall'utente
+                    autoClear: {
+                        cookies: [
+                            { name: /^cc_cookie$/ },     // Il nostro cookie di consenso
+                            { name: /^PHPSESSID$/ },     // Sessioni PHP
+                            { name: /^JSESSIONID$/ }     // Sessioni Java
+                        ]
+                    }
+                },
+                
+                analytics: {
+                    enabled: false,             // Default disabilitato
+                    readOnly: false,           // Modificabile dall'utente
+                    autoClear: {
+                        cookies: [
+                            { name: /^_ga/ },          // Google Analytics
+                            { name: '_gid' },
+                            { name: '_gat' },
+                            { name: '__utma' },
+                            { name: '__utmb' },
+                            { name: '__utmc' },
+                            { name: '__utmz' },
+                            { name: '__utmt' }
+                        ],
+                        reloadPage: false          // Non ricaricare dopo pulizia
+                    },
+                    services: {
+                        ga: {
+                            label: 'Google Analytics',
+                            onAccept: () => {
+                                console.log('Google Analytics abilitato');
+                                // Qui puoi attivare Google Analytics
+                            },
+                            onReject: () => {
+                                console.log('Google Analytics disabilitato');
+                            }
+                        }
+                    }
+                },
+                
+                marketing: {
+                    enabled: false,
+                    readOnly: false,
+                    autoClear: {
+                        cookies: [
+                            { name: '_fbp' },          // Facebook Pixel
+                            { name: '_fbc' },
+                            { name: 'fr' },
+                            { name: /^_gcl_/ },        // Google Ads
+                            { name: '__Secure-3PAPISID' },
+                            { name: '__Secure-3PSID' }
+                        ],
+                        reloadPage: false
+                    },
+                    services: {
+                        facebook: {
+                            label: 'Facebook Pixel',
+                            onAccept: () => {
+                                console.log('Facebook Pixel abilitato');
+                                // Qui puoi attivare Facebook Pixel
+                            },
+                            onReject: () => {
+                                console.log('Facebook Pixel disabilitato');
+                            }
+                        }
+                    }
+                },
+                
+                personalization: {
+                    enabled: false,
+                    readOnly: false,
+                    autoClear: {
+                        cookies: [
+                            { name: 'user_preferences' },
+                            { name: 'theme_mode' },
+                            { name: /^custom_/ }
+                        ]
+                    }
+                }
+            },
+
+            // CONFIGURAZIONE LINGUA COMPLETA
+            language: {
+                default: 'it',
+                autoDetect: 'browser',
+                rtl: 'rtl',
+                
+                translations: {
+                    it: {
+                        consentModal: {
+                            title: '🍪 Utilizziamo i Cookie',
+                            description: 'Utilizziamo i cookie per migliorare la tua esperienza di navigazione, analizzare il traffico del sito e per finalità di marketing.',
+                            acceptAllBtn: 'Accetta tutto',
+                            acceptNecessaryBtn: 'Solo necessari',
+                            showPreferencesBtn: 'Gestisci preferenze',
+                            footer: '<a href="/privacy-policy">Privacy Policy</a>\n<a href="/cookie-policy">Cookie Policy</a>'
+                        },
+                        preferencesModal: {
+                            title: 'Gestisci le tue preferenze sui Cookie',
+                            acceptAllBtn: 'Accetta tutto',
+                            acceptNecessaryBtn: 'Rifiuta tutto',
+                            savePreferencesBtn: 'Salva preferenze',
+                            closeIconLabel: 'Chiudi',
+                            serviceCounterLabel: 'Servizio|Servizi',
+                            sections: [
+                                {
+                                    title: 'Utilizzo dei Cookie',
+                                    description: 'Utilizziamo i cookie per garantire le funzionalità di base del sito web e per migliorare la tua esperienza online. Puoi scegliere per ogni categoria di attivare/disattivare quando vuoi.'
+                                },
+                                {
+                                    title: 'Cookie Strettamente Necessari',
+                                    description: 'Questi cookie sono essenziali per il corretto funzionamento del sito web. Senza questi cookie, il sito web non funzionerebbe correttamente.',
+                                    linkedCategory: 'necessary'
+                                },
+                                {
+                                    title: 'Cookie Analitici',
+                                    description: 'Questi cookie ci permettono di contare le visite e fonti di traffico in modo da poter misurare e migliorare le prestazioni del nostro sito.',
+                                    linkedCategory: 'analytics'
+                                },
+                                {
+                                    title: 'Cookie di Marketing',
+                                    description: 'Questi cookie vengono utilizzati per fornire contenuti pubblicitari più rilevanti per te e i tuoi interessi.',
+                                    linkedCategory: 'marketing'
+                                },
+                                {
+                                    title: 'Cookie di Personalizzazione',
+                                    description: 'Questi cookie ci permettono di ricordare le tue preferenze e personalizzare la tua esperienza.',
+                                    linkedCategory: 'personalization'
+                                },
+                                {
+                                    title: 'Ulteriori informazioni',
+                                    description: 'Per qualsiasi domanda relativa alla nostra politica sui cookie e alle tue scelte, per favore <a href="/contatti">contattaci</a>.'
+                                }
+                            ]
+                        }
+                    },
+                    
+                    en: {
+                        consentModal: {
+                            title: '🍪 We use cookies',
+                            description: 'We use cookies to enhance your browsing experience, analyze site traffic, and for marketing purposes.',
+                            acceptAllBtn: 'Accept all',
+                            acceptNecessaryBtn: 'Necessary only',
+                            showPreferencesBtn: 'Manage preferences',
+                            footer: '<a href="/privacy-policy">Privacy Policy</a>\n<a href="/cookie-policy">Cookie Policy</a>'
+                        },
+                        preferencesModal: {
+                            title: 'Cookie preferences',
+                            acceptAllBtn: 'Accept all',
+                            acceptNecessaryBtn: 'Reject all',
+                            savePreferencesBtn: 'Save preferences',
+                            closeIconLabel: 'Close',
+                            serviceCounterLabel: 'Service|Services',
+                            sections: [
+                                {
+                                    title: 'Cookie Usage',
+                                    description: 'We use cookies to ensure the basic functionalities of the website and to enhance your online experience.'
+                                },
+                                {
+                                    title: 'Strictly Necessary Cookies',
+                                    description: 'These cookies are essential for the proper functioning of the website.',
+                                    linkedCategory: 'necessary'
+                                },
+                                {
+                                    title: 'Analytics Cookies',
+                                    description: 'These cookies allow us to count visits and traffic sources.',
+                                    linkedCategory: 'analytics'
+                                },
+                                {
+                                    title: 'Marketing Cookies',
+                                    description: 'These cookies are used to deliver more relevant advertising content.',
+                                    linkedCategory: 'marketing'
+                                },
+                                {
+                                    title: 'Personalization Cookies',
+                                    description: 'These cookies allow us to remember your preferences.',
+                                    linkedCategory: 'personalization'
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+
+            // CALLBACK PERSONALIZZATI COMPLETI
+            onFirstConsent: ({cookie}) => {
+                console.log('🍪 Primo consenso ricevuto:', cookie);
+                // Analytics per tracciare primo consenso
+            },
+
+            onConsent: ({cookie}) => {
+                console.log('✅ Consenso aggiornato:', cookie);
+                
+                // Esempio: Avvia Google Analytics se accettato
+                if (cookie.categories.includes('analytics')) {
+                    console.log('🔍 Avvio Google Analytics...');
+                    // gtag('config', 'GA_MEASUREMENT_ID');
+                }
+                
+                // Esempio: Avvia Facebook Pixel se accettato
+                if (cookie.categories.includes('marketing')) {
+                    console.log('📱 Avvio Facebook Pixel...');
+                    // fbq('init', 'YOUR_PIXEL_ID');
+                }
+            },
+
+            onChange: ({cookie, changedCategories}) => {
+                console.log('🔄 Preferenze cambiate:', changedCategories);
+                
+                // Rimuovi servizi se disabilitati
+                if (changedCategories.includes('analytics') && !cookie.categories.includes('analytics')) {
+                    console.log('🛑 Fermo Google Analytics...');
+                    // Ferma Google Analytics
+                }
+            },
+
+            onModalReady: ({modalName}) => {
+                console.log('📦 Modal pronto:', modalName);
+            },
+
+            onModalShow: ({modalName}) => {
+                console.log('👁️ Modal mostrato:', modalName);
+                // Analytics per tracciare visualizzazioni modal
+            },
+
+            onModalHide: ({modalName}) => {
+                console.log('🙈 Modal nascosto:', modalName);
+            }
+        });
+
+        // FUNZIONI HELPER PERSONALIZZATE
+        
+        // Controlla se una categoria è accettata
+        function isCategoryAccepted(category) {
+            return CookieConsent.acceptedCategory(category);
+        }
+        
+        // Apri modal preferenze programmaticamente
+        function openCookieSettings() {
+            CookieConsent.showPreferences();
+        }
+        
+        // Reset completo consenso
+        function resetCookieConsent() {
+            CookieConsent.reset(true);
+            location.reload();
+        }
+        
+        // Esempi di utilizzo
+        console.log('🔍 Analytics accettati?', isCategoryAccepted('analytics'));
+        console.log('📱 Marketing accettati?', isCategoryAccepted('marketing'));
+        
+        // Rendi le funzioni disponibili globalmente
+        window.cookieHelpers = {
+            isCategoryAccepted,
+            openCookieSettings,
+            resetCookieConsent
+        };
+    </script>
+
+    <!-- ESEMPIO DI SCRIPT BLOCCATI AUTOMATICAMENTE -->
+    <!-- Questi script si attivano SOLO se l'utente accetta la categoria -->
+    
+    <!-- Google Analytics (categoria: analytics) -->
+    <script data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script data-category="analytics">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    
+    <!-- Facebook Pixel (categoria: marketing) -->
+    <script data-category="marketing">
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', 'YOUR_PIXEL_ID');
+        fbq('track', 'PageView');
+    </script>
+
+</body>
+
+</html>
